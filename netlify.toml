@@ -1,0 +1,21 @@
+# Netlify build + hosting config for the website (the /studio dashboard is
+# deployed separately to Sanity's free hosting, not here).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Content protection flags (see src/lib/protection.js). Local `npm run deploy`
+# builds read them from .env; this covers builds that run on Netlify CI.
+[build.environment]
+  VITE_PROTECT_IMAGES = "true"
+  VITE_PROTECT_SCREENSHOT = "true"
+
+# Set VITE_SANITY_PROJECT_ID (and VITE_SANITY_DATASET) in the Netlify UI under
+# Site settings -> Environment variables. They are read at build time.
+
+# Single-page app: every route must serve index.html so client-side routing
+# (e.g. a direct hit or refresh on /projects) resolves instead of 404-ing.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
